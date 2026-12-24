@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Tehnička dokumentacija - Maturski ispit</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background: #e8e8e0;
+            padding: 10px;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .test-header {
+            background: #2c3e66;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px 8px 0 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .test-header h1 {
+            font-size: 18px;
+            font-weight: normal;
+            margin-bottom: 5px;
+            padding-right: 70px;
+        }
+
+        .test-header p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .timer {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #1a2a4a;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            font-family: monospace;
+            letter-spacing: 1px;
+        }
+
+        .timer.warning {
+            background: #c5221f;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .info-bar {
+            background: white;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 2px solid #2c3e66;
+            font-size: 13px;
+        }
+
+        .info-item {
+            font-size: 13px;
+        }
+
+        .progress-bar {
+            flex-grow: 1;
+            max-width: 200px;
+            background: #e0e0e0;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 10px;
+            align-self: center;
+        }
+
+        .question-card {
+            background: white;
+            margin: 15px 0;
+            padding: 15px 18px;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .question-num {
+            font-size: 16px;
+            font-weight: bold;
+            color: #2c3e66;
+        }
+
+        .question-original-id {
+            font-size: 12px;
+            color: #888;
+            margin-left: 5px;
+            font-weight: normal;
+        }
+
+        .question-points {
+            font-size: 14px;
+            font-weight: bold;
+            color: #c5221f;
+            background: #f0f0f0;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        .question-text {
+            font-size: 15px;
+            line-height: 1.45;
+            margin: 12px 0;
+            text-align: justify;
+        }
+
+        .question-image {
+            text-align: center;
+            margin: 15px 0;
+            background: #fafaf8;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+        }
+
+        .question-image img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .image-placeholder {
+            color: #999;
+            font-style: italic;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .image-caption {
+            font-size: 10px;
+            color: #888;
+            margin-top: 6px;
+        }
+
+        /* Matching table - mobilni prikaz */
+        .matching-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 13px;
+        }
+
+        .matching-table th, .matching-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .matching-table th {
+            background: #f0f4f8;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .matching-table input {
+            width: 60px;
+            padding: 6px;
+            text-align: center;
+            font-size: 14px;
+            font-family: inherit;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        /* Matching container - mobilni prikaz */
+        .matching-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .options-list, .inputs-table {
+            width: 100%;
+        }
+
+        .options-list h4, .inputs-table h4 {
+            background: #f0f4f8;
+            padding: 8px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .options-list ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .options-list li {
+            margin: 6px 0;
+            padding: 5px;
+            border-bottom: 1px dashed #ddd;
+            font-size: 12px;
+        }
+
+        .inputs-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .inputs-table td {
+            padding: 8px 5px;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+
+        .inputs-table input {
+            width: 60px;
+            padding: 6px;
+            text-align: center;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        /* Fill text - mobilni prikaz */
+        .fill-text {
+            margin: 15px 0;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .fill-text input {
+            width: 55px;
+            padding: 5px;
+            text-align: center;
+            font-size: 13px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin: 0 3px;
+        }
+
+        /* Options - mobilni prikaz */
+        .options {
+            list-style: none;
+            margin: 15px 0 10px;
+        }
+
+        .options li {
+            margin: 8px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            cursor: pointer;
+            padding: 6px 8px;
+            border-radius: 6px;
+            transition: background 0.2s;
+            font-size: 14px;
+        }
+
+        .options input {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .options label {
+            cursor: pointer;
+            line-height: 1.4;
+            flex: 1;
+            font-size: 14px;
+        }
+
+        .answer-status {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #2c3e66;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #f8f9fa;
+            border-left: 4px solid #2c3e66;
+            font-size: 12px;
+        }
+
+        .feedback.correct {
+            background: #e6f4ea;
+            border-left-color: #2e7d32;
+        }
+
+        .feedback.incorrect {
+            background: #fce8e6;
+            border-left-color: #c5221f;
+        }
+
+        .feedback .answer-text {
+            font-size: 12px;
+            margin-top: 6px;
+            color: #555;
+        }
+
+        .action-buttons {
+            position: sticky;
+            bottom: 10px;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 20px 0 10px;
+        }
+
+        button {
+            background: #2c3e66;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .reset-btn {
+            background: #6c757d;
+        }
+
+        .submit-btn {
+            background: #2e7d32;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            color: #666;
+            font-size: 10px;
+        }
+
+        .matching-hint {
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .final-score {
+            background: #2c3e66;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        .final-score span {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* Poboljšanja za touch uređaje */
+        button, .options li, input[type="radio"], input[type="checkbox"] {
+            touch-action: manipulation;
+        }
+
+        input, select, textarea {
+            font-size: 16px !important; /* Sprečava zoom na iOS-u */
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 8px;
+            }
+            .question-card {
+                padding: 12px 15px;
+                margin: 12px 0;
+            }
+            .test-header {
+                padding: 12px 15px;
+            }
+            .test-header h1 {
+                font-size: 16px;
+                padding-right: 65px;
+            }
+            .timer {
+                font-size: 16px;
+                padding: 4px 10px;
+            }
+            .question-text {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="test-header">
+        <h1>IV1 ЕЛЕКТРОТЕХНИЧАР РАЧУНАРА</h1>
+        <p>Техничка документација | Случајних 15 питања</p>
+        <div class="timer" id="timerDisplay">9:00</div>
+    </div>
+
+    <div id="testContainer"></div>
+</div>
+
+<script>
+    // ==================== BAZA PITANJA IZ DOKUMENTA ====================
+    const QUESTIONS_DB = [
+        { id: 202, text: "Техничку документацију може да израђује:", options: ["лиценцирани инжењер одговарајуће струке", "дипломирани инжењер са положеним стручним испитом", "правно лице са радно ангажованим лиценцираним инжењером"], correct: [0], points: 1, type: "single", hasImage: false },
+        { id: 204, text: "За израду текстуалног дела користи се:", options: ["Excel", "Word", "Powerpoint"], correct: [1], points: 1, type: "single", hasImage: false },
+        { id: 205, text: "Идејно решење користи се за:", options: ["изградњу објекта", "издавање локацијских услова", "издавање грађевинске дозволе"], correct: [1], points: 1, type: "single", hasImage: false },
+        { id: 208, text: "Комисију за технички преглед формира:", options: ["локална самоуправа", "инспектор рада", "инвеститор"], correct: [0], points: 1, type: "single", hasImage: false },
+        { id: 209, text: "Ако се при пројектовању врши умањење стварне величине хиљаду пута, правилан запис је:", options: ["1000:1", "1:1000", "1:1000:1", "1:1"], correct: [1], points: 1, type: "single", hasImage: false },
+        { id: 211, text: "При котирању цртежа на папиру уносе се:", options: ["стварне мере", "мере на цртежу", "мере зависе од тога да ли је цртеж увећан или је умањен"], correct: [0], points: 1, type: "single", hasImage: false },
+        { id: 212, text: "Ако је у заглављу техничког цртежа написана размера 1 : 100 то представља:", options: ["величина у стварности : величина на цртежу", "величина на цртежу : величина увећања", "величина на цртежу : величина у стварности"], correct: [2], points: 1, type: "single", hasImage: false },
+        { id: 215, text: "За израду предмера и предрачуна најбоље је користити:", options: ["Word", "Excel", "PowerPoint", "Calculator"], correct: [1], points: 1, type: "single", hasImage: false },
+        { id: 216, text: "Приликом цртања дела техничке документације појавила се потреба за креирањем новог симбола. Симбол је нацртан помоћу линија и стрелица различитих дебљина. Да би симбол могао поново да се користи у истом фајлу потребно је:", options: ["снимити тај фајл на радну површину", "груписати све елементе симбола", "обојити све елементе симбола црвено"], correct: [1], points: 1, type: "single", hasImage: false },
+        { id: 224, text: "Објекат на слици је нацртан у размери 1:100. Међу понуђеним одговорима заокружити онај који представља дужину котне линије на слици. (3,2m у природи)", options: ["3,2cm", "0,32cm", "32cm", "0,32m"], correct: [0], points: 2, type: "single", hasImage: true,imageFile: "224.png" },
+        { id: 225, text: "Величина објекта приказаног на слици у природи је 14,5m x 10m. Објекат треба нацртати у размери 1:50. Потребно је одабрати следећу димензију папира:", options: ["A3", "A4", "A5", "B5"], correct: [1], points: 2, type: "single", hasImage: true,imageFile: "225.png" },
+        { id: 229, text: "Сваки пројекат појединачне области састоји се од следећих делова:", options: ["општа документација", "идејна документација", "графичка документација", "текстуална документација", "нумеричка документација", "финансијска документација", "припремна документација", "завршна документација"], correct: [0,2,3,4], points: 2, type: "multiple", hasImage: false },
+        { id: 230, text: "Текстуални део пројекта чине:", options: ["основе објекта", "технички опис", "прорачуни", "технички услови"], correct: [1], points: 2, type: "single", hasImage: false },
+        { id: 231, text: "Идејно решење треба да садржи:", options: ["приказ планиране концепције објекта", "цртеже у размери 1:50", "шеме и детаље објекта", "врсту и намену грађевинског објекта"], correct: [3], points: 2, type: "single", hasImage: false },
+        { id: 232, text: "Електронски документ јесте документ настао изворно у електронској форми, у одговарајућем електронском формату који је електронски потписан квалификованим електронским потписом. Заокружи одговарајуће електронске формате који се односе на електронски документ.", options: [".pdf", ".dwg", ".dot", ".png", ".dwt", ".dwfx", ".ppt", ".jpg"], correct: [0,2,4,5], points: 2, type: "multiple", hasImage: false },
+        { id: 233, text: "У основне елементе техничког цртежа не спадају:", options: ["скица техничког цртежа", "оквир цртежа", "радни задатак", "заглавље"], correct: [2], points: 2, type: "single", hasImage: false },
+        { id: 235, text: "За израду корисничког упутства треба користити:", options: ["LibreOffice Writer", "DaVinci Resolve", "HitFilm Express", "Microsoft Word", "Adobe Premier Rush", "Google Spreadsheets"], correct: [0,3], points: 2, type: "multiple", hasImage: false },
+        
+        { id: 236, text: "На слици је приказана котирана просторија. Димензије су написане у cm. Димензија просторије је ______ x ______ cm, ширина врата је ______ cm, ширина прозора је ______ cm, дебљина зида је ______ cm.",
+          blanks: ["243", "230", "106", "122", "10"], correct: ["243", "230", "106", "122", "10"], points: 3, type: "fill", hasImage: true, imageFile: "236.png" },
+        
+        { id: 239, text: "На слици су бројевима означени делови техничког цртежа. Упишите одговарајуће бројеве (1, 2, 3, 4) поред назива делова техничког цртежа.",
+          leftItems: ["Котни број", "Стрелица", "Котна линија", "Помоћна котна линија"],
+          correct: [4, 3, 2, 1], points: 2, type: "matching_old", hasImage: true, imageFile: "239.png" },
+        
+        { id: 241, text: "У табели су појединачно означени бројевима, врсте линија (1-Пуна дебела, 2-Пуна танка, 3-Испрекидана танка, 4-Црта-тачка-црта танка). Упишите одговарајући број линије поред њене намене.",
+          leftItems: ["Цртање заклоњених контура и ивица", "Осне линије, симетрале и путање", "Контуре и незаклоњене ивице", "Котне и помоћне линије, показне линије, линије шрафуре"],
+          correct: [3, 4, 1, 2], points: 2, type: "matching_old", hasImage: true, imageFile: "241.png" },
+        
+        { id: 242, text: "У табели су појединачно означени бројевима, симболи електричних компоненти. Упишите одговарајући број симбола (1, 2, 3) поред назива компоненте.",
+          leftItems: ["Зенер диода", "LE диода", "Фотодиода"],
+          correct: [2, 1, 3], points: 2, type: "matching_old", hasImage: true, imageFile: "242.png" },
+        
+        { id: 243, text: "У табели су појединачно означени бројевима, симболи електричних компоненти. Упишите одговарајући број симбола (1, 2, 3) поред назива компоненте.",
+          leftItems: ["Фототранзистор", "НПН транзистор", "ПНП транзистор"],
+          correct: [3, 1, 2], points: 2, type: "matching_old", hasImage: true, imageFile: "243.png" },
+        
+        { id: 244, text: "У табели су појединачно означени бројевима, симболи електричних компоненти. Упишите одговарајући број симбола (1, 2, 3) поред назива компоненте.",
+          leftItems: ["DC напајање", "Батерија", "АС напајање"],
+          correct: [2, 1, 3], points: 2, type: "matching_old", hasImage: true, imageFile: "244.png" },
+        
+        { id: 247, text: "При изради пројекта делови пројекта раде се тачним редоследом. Упишите одговарајући редни број (1-6) испред сваког дела пројекта.",
+          leftItems: ["генерални пројекат", "идејно решење", "идејни пројекат", "пројекат за грађевинску дозволу", "пројекат за извођење", "пројекат изведеног стања"],
+          correct: [3, 4, 2, 5, 1, 6], points: 3, type: "matching_old", hasImage: false },
+        
+        { id: 248, text: "На електричној шеми приказаној на слици бројевима (1,2,3,4,5) су означене електричне компоненте. Упишите одговарајући број компоненте (или X ако није на слици) поред назива компоненте.",
+          leftItems: ["Извор наизменичног напона", "Батерија", "Потенциометар", "Фотодиода", "ЛЕ диода", "Уземљење", "Отпорник"],
+          correct: [0, 1, 2, 0, 5, 3, 4], points: 3, type: "matching_old", hasImage: true, imageFile: "248.png" },
+        
+        { id: 251, text: "У програму за цртање нацртан је модел система са микрорачунаром. Овај цртеж треба пребацити у word документ као слику. Поређајте кораке хронолошким редоследом. Упишите редне бројеве (1-7).",
+          leftItems: ["Инсертовати снимљену слику у Word документ","Стартовати програм Paint","Селектовати део слике у Paint-y","Притиснути CTRL+V на тастатури",  "Сrор селектованог дела слике у Paint-y", "Print screen нацртаног модела система са микрорачунаром" , "Снимити обрађену слику у Paint-y" ],
+          correct: [7, 1, 3, 4, 5, 2, 6], points: 4, type: "matching_old", hasImage: false },
+
+        { id: 252, text: "Која размера се најчешће користи за ситуационе планове већих локација или објеката?", options: ["1:1", "1:20", "1:500 или 1:1000", "10:1"], correct: [2], points: 1, type: "single", hasImage: false },
+        { id: 253, text: "Шта означава испрекидана линија у техничком цртању?", options: ["Осу симетрије", "Невидљиве (скривене) ивице контуре", "Равни вертикалних пресека", "Помоћне котне линије"], correct: [1], points: 1, type: "single", hasImage: false },
+        { id: 254, text: "Како се у техничком цртању најчешће означавају пречници кругова?", options: ["Словом R испред броја", "Знаком ∅ (phi) испред бројчане вредности", "Знаком □ испред броја", "Искључиво текстуалном напоменом"], correct: [1], points: 1, type: "single", hasImage: false },
+        { id: 255, text: "Која је улога техничких описа у пројектној документацији?", options: ["Да објасне све шеме и цртеже", "Да текстуално образложе примењена решења, материјале и услове рада", "Да служе као документ о реализацији пројекта", "Да прикажу стање пројектоване опреме"], correct: [1], points: 1, type: "single", hasImage: false },
+        { id: 256, text: "Шта означава котна линија са стрелицама на оба краја у техничком цртању?", options: ["Границу дозвољеног одступања стварних мера", "Распон мере чија се вредност уписује изнад или уз линију", "Смер кретања тачне размере", "Распон у ком се креће уписана мера"], correct: [1], points: 1, type: "single", hasImage: false },
+        { id: 257, text: "У којој јединици мере се најчешће уписују коте на машинским и техничким цртежима без посебног навођења уз сваки број?", options: ["У метрима (m)", "У милиметрима (mm)", "У центиметрима (cm)", "У дециметрима (dm)"], correct: [1], points: 1, type: "single", hasImage: false },
+        { id: 258, text: "Шта представља ортогонална (правоугаона) пројекција?", options: ["Пројекцију код које пројекциони зраци полазе из једне тачке у простору", "Пројекцију код које су пројекциони зраци међусобно паралелни и управни на пројекциону раван", "Слободан просторни цртеж под углом од 45° без мерних односа", "Искључиво пресек објекта кроз осу симетрије"], correct: [1], points: 1, type: "single", hasImage: false },
+        { id: 259, text: "Шта означава симбол □ (квадрат) испред котног броја?", options: ["Да је мера дата у квадратним милиметрима", "Да је котирани елемент квадратичног пресека", "Да се котирана вредност односи на квадрат", "Да се кота односи на полигон"], correct: [1], points: 1, type: "single", hasImage: false },
+        { id: 260, text: "Шта означава ознака R испред бројчане вредности коте?", options: ["Пречник кружног лука", "Полупречник кружног лука или заобљења", "Нагиб кружне површине", "Толеранцијско поље круга"], correct: [1], points: 1, type: "single", hasImage: false },
+        { id: 261, text: "Које правило важи за положај котних бројева у односу на котну линију?", options: ["Котни број увек стоји испод котне линије", "Котни број стоји изнад котне линје", "Котни број може лежати преко главне контурне линије ако нема места", "Котни бројеви се пишу само на прегледним местима"], correct: [1], points: 1, type: "single", hasImage: false },
+        { id: 262, text: "Чему служе помоћне котне линије?", options: ["Да означе место котирања", "Да пренесу границе мереног елемента како би се поставила котна линија", "Да прикажу ивице које се котирају", "Да означе раван на чијим крајевима се исцртава котна линија"], correct: [1], points: 1, type: "single", hasImage: false }
+    ];
+
+    let selectedQuestions = [];
+    let userAnswers = {};
+    let timerInterval = null;
+    let timeSeconds = 540;
+    let testActive = true;
+    let testSubmitted = false;
+
+    function formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function updateTimerDisplay() {
+        const timerEl = document.getElementById('timerDisplay');
+        if (timerEl) {
+            timerEl.textContent = formatTime(timeSeconds);
+            if (timeSeconds <= 60) {
+                timerEl.classList.add('warning');
+            } else {
+                timerEl.classList.remove('warning');
+            }
+        }
+    }
+
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (!testActive || testSubmitted) return;
+            if (timeSeconds <= 0) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                submitTest();
+            } else {
+                timeSeconds--;
+                updateTimerDisplay();
+            }
+        }, 1000);
+    }
+
+    function stopTimer() {
+        if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+    }
+
+    function getRandomQuestions(count) {
+        const shuffled = [...QUESTIONS_DB];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled.slice(0, count);
+    }
+
+    function renderImage(question) {
+        if (!question.hasImage) return '';
+        
+        if (question.imageFile) {
+            return `<div class="question-image">
+                <img src="${question.imageFile}" alt="Слика уз питање ${question.id}" onerror="this.parentElement.innerHTML='<div class=\'image-placeholder\'>📷 Слика ${question.imageFile} није пронађена. Молимо да је додате у исту фасциклу.</div>'">
+                <div class="image-caption">Слика уз питање ${question.id}</div>
+            </div>`;
+        }
+        return '<div class="question-image"><div class="image-placeholder">📷 [Место за слику]</div></div>';
+    }
+
+    function renderMatchingOldQuestion(question, savedAnswers) {
+        let html = `<div class="matching-hint">📝 Упишите одговарајуће бројеве у поља</div>`;
+        html += `<table class="matching-table">
+            <thead>
+                <tr><th width="60%">Појам / Назив</th><th width="40%">Број</th></tr>
+            </thead>
+            <tbody>`;
+        
+        for (let i = 0; i < question.leftItems.length; i++) {
+            const savedValue = savedAnswers && savedAnswers[i] !== undefined ? savedAnswers[i] : '';
+            html += `
+                <tr>
+                    <td>${question.leftItems[i]}</td>
+                    <td>
+                        <input type="text" data-match-index="${i}" value="${savedValue}" placeholder="___" oninput="saveMatchingAnswer(${question.id}, ${i}, this.value)" ${testSubmitted ? 'disabled' : ''}>
+                    </td>
+                </tr>
+            `;
+        }
+        html += `</tbody></table>`;
+        return html;
+    }
+
+    function renderMatchingNewQuestion(question, savedAnswers) {
+        let html = `<div class="matching-hint">📝 Са леве стране су опције, у поља упишите број опције (1-${question.leftItems.length})</div>`;
+        html += `<div class="matching-container">`;
+        
+        html += `<div class="options-list"><h4>Понуђене опције:</h4><ul>`;
+        for (let i = 0; i < question.leftItems.length; i++) {
+            html += `<li>${question.leftItems[i]}</li>`;
+        }
+        html += `</ul></div>`;
+        
+        html += `<div class="inputs-table"><h4>Упишите број опције:</h4><table>`;
+        for (let i = 0; i < question.rightItems.length; i++) {
+            const savedValue = savedAnswers && savedAnswers[i] !== undefined ? savedAnswers[i] : '';
+            html += `
+                <tr>
+                    <td><input type="text" data-match-index="${i}" value="${savedValue}" placeholder="број" oninput="saveMatchingNewAnswer(${question.id}, ${i}, this.value)" ${testSubmitted ? 'disabled' : ''}></td>
+                    <td>${question.rightItems[i]}</td>
+                </tr>
+            `;
+        }
+        html += `</table></div></div>`;
+        return html;
+    }
+
+    function renderFillQuestion(question, savedAnswers) {
+        let text = question.text;
+        const parts = text.split(/(______)/g);
+        let blankIndex = 0;
+        
+        let html = `<div class="fill-text">`;
+        for (let i = 0; i < parts.length; i++) {
+            if (parts[i] === '______') {
+                const savedValue = savedAnswers && savedAnswers[blankIndex] !== undefined ? savedAnswers[blankIndex] : '';
+                html += `<input type="text" data-blank-index="${blankIndex}" value="${savedValue}" placeholder="___" oninput="saveFillAnswer(${question.id}, ${blankIndex}, this.value)" ${testSubmitted ? 'disabled' : ''}>`;
+                blankIndex++;
+            } else {
+                html += parts[i];
+            }
+        }
+        html += `</div>`;
+        return html;
+    }
+
+    function saveMatchingAnswer(qid, index, value) {
+        if (testSubmitted) return;
+        if (!userAnswers[qid]) userAnswers[qid] = [];
+        userAnswers[qid][index] = value;
+        updateProgress();
+        updateStatusIcon(qid);
+    }
+
+    function saveMatchingNewAnswer(qid, index, value) {
+        if (testSubmitted) return;
+        if (!userAnswers[qid]) userAnswers[qid] = [];
+        userAnswers[qid][index] = value;
+        updateProgress();
+        updateStatusIcon(qid);
+    }
+
+    function saveFillAnswer(qid, blankIndex, value) {
+        if (testSubmitted) return;
+        if (!userAnswers[qid]) userAnswers[qid] = [];
+        userAnswers[qid][blankIndex] = value;
+        updateProgress();
+        updateStatusIcon(qid);
+    }
+
+    function saveAnswer(qid, optIdx, isMultiple) {
+        if (testSubmitted) return;
+        userAnswers[qid] = [optIdx];
+        updateProgress();
+        updateStatusIcon(qid);
+    }
+
+    function saveMultipleAnswer(qid, optIdx) {
+        if (testSubmitted) return;
+        if (!userAnswers[qid]) userAnswers[qid] = [];
+        const current = userAnswers[qid];
+        const index = current.indexOf(optIdx);
+        if (index === -1) {
+            current.push(optIdx);
+        } else {
+            current.splice(index, 1);
+        }
+        userAnswers[qid] = current;
+        updateProgress();
+        updateStatusIcon(qid);
+    }
+
+    function updateStatusIcon(qid) {
+        const card = document.querySelector(`.question-card[data-qid="${qid}"]`);
+        if (!card) return;
+        
+        const question = selectedQuestions.find(q => q.id === qid);
+        if (!question) return;
+        
+        const saved = userAnswers[qid];
+        let isAnswered = false;
+        
+        if (question.type === 'matching_old') {
+            if (saved && saved.length === question.leftItems.length) {
+                isAnswered = saved.every(v => v !== undefined && v !== null && v !== '');
+            }
+        } else if (question.type === 'matching_new') {
+            if (saved && saved.length === question.rightItems.length) {
+                isAnswered = saved.every(v => v !== undefined && v !== null && v !== '');
+            }
+        } else if (question.type === 'fill') {
+            const blanksCount = (question.text.match(/______/g) || []).length;
+            if (saved && saved.length === blanksCount) {
+                isAnswered = saved.every(v => v !== undefined && v !== null && v !== '');
+            }
+        } else {
+            isAnswered = saved !== undefined && saved.length > 0;
+        }
+        
+        const statusDiv = card.querySelector('.answer-status');
+        if (statusDiv) {
+            statusDiv.innerHTML = `<span class="status-icon">${isAnswered ? '✅' : '⭕'}</span><span>${isAnswered ? 'Одговор забележен' : 'Није одговорено'}</span>`;
+        }
+    }
+
+    function handleLabelClick(qid, optIdx) {
+        if (testSubmitted) return;
+        const radios = document.querySelectorAll(`input[name="q${qid}"]`);
+        radios.forEach(radio => {
+            if (parseInt(radio.value) === optIdx) {
+                radio.checked = true;
+                saveAnswer(qid, optIdx, false);
+            }
+        });
+    }
+
+    function handleMultipleClick(qid, optIdx) {
+        if (testSubmitted) return;
+        const checkbox = document.getElementById(`opt_${qid}_${optIdx}`);
+        if (checkbox) {
+            checkbox.checked = !checkbox.checked;
+            saveMultipleAnswer(qid, optIdx);
+        }
+    }
+
+    function calculatePoints(question, answer) {
+        if (!answer || answer.length === 0) return 0;
+        
+        if (question.type === 'single') {
+            return answer[0] === question.correct[0] ? question.points : 0;
+        } 
+        else if (question.type === 'multiple') {
+            const correctSet = new Set(question.correct);
+            const answerSet = new Set(answer);
+            
+            for (let a of answerSet) {
+                if (!correctSet.has(a)) {
+                    return 0;
+                }
+            }
+            
+            const pointsPerCorrect = question.points / correctSet.size;
+            return answerSet.size * pointsPerCorrect;
+        } 
+        else if (question.type === 'matching_old' || question.type === 'matching_new') {
+            let correctCount = 0;
+            const correctLength = (question.type === 'matching_old') ? question.leftItems.length : question.rightItems.length;
+            for (let i = 0; i < Math.min(answer.length, correctLength); i++) {
+                const userVal = parseInt(answer[i]);
+                if (!isNaN(userVal) && userVal === question.correct[i]) correctCount++;
+            }
+            return (correctCount / correctLength) * question.points;
+        } 
+        else if (question.type === 'fill') {
+            let correctCount = 0;
+            for (let i = 0; i < Math.min(answer.length, question.correct.length); i++) {
+                if (answer[i] && answer[i].toString() === question.correct[i].toString()) {
+                    correctCount++;
+                }
+            }
+            return (correctCount / question.correct.length) * question.points;
+        }
+        return 0;
+    }
+
+    function getUserAnswerText(q, userAnswer) {
+        if (!userAnswer || userAnswer.length === 0) return 'Није одговорено';
+        
+        if (q.type === 'single') {
+            return q.options[userAnswer[0]];
+        } else if (q.type === 'multiple') {
+            return userAnswer.map(i => q.options[i]).join(', ');
+        } else if (q.type === 'matching_old') {
+            const answers = [];
+            for (let i = 0; i < q.leftItems.length; i++) {
+                const val = userAnswer[i];
+                if (val !== undefined && val !== null && val !== '') {
+                    answers.push(`${q.leftItems[i]} → ${val}`);
+                } else {
+                    answers.push(`${q.leftItems[i]} → [није одговорено]`);
+                }
+            }
+            return answers.join('; ');
+        } else if (q.type === 'matching_new') {
+            const answers = [];
+            for (let i = 0; i < q.rightItems.length; i++) {
+                const val = userAnswer[i];
+                if (val !== undefined && val !== null && val !== '') {
+                    answers.push(`${q.rightItems[i]} → ${val}`);
+                } else {
+                    answers.push(`${q.rightItems[i]} → [није одговорено]`);
+                }
+            }
+            return answers.join('; ');
+        } else if (q.type === 'fill') {
+            const answers = [];
+            for (let i = 0; i < userAnswer.length; i++) {
+                answers.push(userAnswer[i] || '[није одговорено]');
+            }
+            return answers.join(', ');
+        }
+        return 'Није одговорено';
+    }
+
+    function getCorrectAnswerText(q) {
+        if (q.type === 'single') {
+            return q.options[q.correct[0]];
+        } else if (q.type === 'multiple') {
+            return q.correct.map(i => q.options[i]).join(', ');
+        } else if (q.type === 'matching_old') {
+            const answers = [];
+            for (let i = 0; i < q.leftItems.length; i++) {
+                answers.push(`${q.leftItems[i]} → ${q.correct[i]}`);
+            }
+            return answers.join('; ');
+        } else if (q.type === 'matching_new') {
+            const answers = [];
+            for (let i = 0; i < q.rightItems.length; i++) {
+                answers.push(`${q.rightItems[i]} → ${q.correct[i]}`);
+            }
+            return answers.join('; ');
+        } else if (q.type === 'fill') {
+            return q.correct.join(', ');
+        }
+        return '';
+    }
+
+    function renderFeedback(question, idx, score, userAnswerText, correctAnswerText, isCorrect) {
+        const statusClass = isCorrect ? 'correct' : 'incorrect';
+        const statusIcon = isCorrect ? '✅' : '❌';
+        const statusText = isCorrect ? 'ТАЧНО' : 'НЕТАЧНО';
+        
+        return `
+            <div class="feedback ${statusClass}">
+                <strong>${statusIcon} ${statusText}</strong> <span style="color:#666;">(${score.toFixed(1)}/${question.points} поена)</span>
+                <div class="answer-text">
+                    <div><strong>Ваш одговор:</strong> ${userAnswerText}</div>
+                    <div><strong>Тачан одговор:</strong> ${correctAnswerText}</div>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderTest() {
+        const container = document.getElementById('testContainer');
+        if (!selectedQuestions.length) {
+            selectedQuestions = getRandomQuestions(20);
+            userAnswers = {};
+            testSubmitted = false;
+        }
+        
+        let totalPoints = selectedQuestions.reduce((sum, q) => sum + q.points, 0);
+        
+        let html = `
+            <div class="info-bar">
+                <div class="info-item"><strong>📋 Број питања:</strong> ${selectedQuestions.length}</div>
+                <div class="info-item"><strong>⭐ Укупно поена:</strong> ${totalPoints}</div>
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                <div class="info-item" id="answeredCount"><strong>✅ Одговорено:</strong> 0 / ${selectedQuestions.length}</div>
+            </div>
+        `;
+        
+        selectedQuestions.forEach((q, idx) => {
+            const saved = userAnswers[q.id];
+            let isAnswered = false;
+            
+            if (q.type === 'matching_old') {
+                if (saved && saved.length === q.leftItems.length) {
+                    isAnswered = saved.every(v => v !== undefined && v !== null && v !== '');
+                }
+            } else if (q.type === 'matching_new') {
+                if (saved && saved.length === q.rightItems.length) {
+                    isAnswered = saved.every(v => v !== undefined && v !== null && v !== '');
+                }
+            } else if (q.type === 'fill') {
+                const blanksCount = (q.text.match(/______/g) || []).length;
+                if (saved && saved.length === blanksCount) {
+                    isAnswered = saved.every(v => v !== undefined && v !== null && v !== '');
+                }
+            } else {
+                isAnswered = saved !== undefined && saved.length > 0;
+            }
+            
+            html += `
+                <div class="question-card" data-qid="${q.id}" data-index="${idx}">
+                    <div class="question-header">
+                        <span class="question-num">Питање ${idx + 1}. <span class="question-original-id">(${q.id})</span></span>
+                        <span class="question-points">${q.points} п</span>
+                    </div>
+                    <div class="question-text">${q.text}</div>
+                    ${renderImage(q)}
+            `;
+            
+            if (q.type === 'matching_old') {
+                html += renderMatchingOldQuestion(q, saved);
+            } else if (q.type === 'matching_new') {
+                html += renderMatchingNewQuestion(q, saved);
+            } else if (q.type === 'fill') {
+                html += renderFillQuestion(q, saved);
+            } else if (q.type === 'single') {
+                html += `<ul class="options">`;
+                q.options.forEach((opt, optIdx) => {
+                    const isChecked = saved && saved.includes(optIdx);
+                    html += `
+                        <li onclick="handleLabelClick(${q.id}, ${optIdx})">
+                            <input type="radio" name="q${q.id}" value="${optIdx}" id="opt_${q.id}_${optIdx}"
+                                ${isChecked ? 'checked' : ''}
+                                onchange="saveAnswer(${q.id}, ${optIdx}, false)" ${testSubmitted ? 'disabled' : ''}>
+                            <label for="opt_${q.id}_${optIdx}">${String.fromCharCode(65+optIdx)}. ${opt}</label>
+                        </li>
+                    `;
+                });
+                html += `</ul>`;
+            } else if (q.type === 'multiple') {
+                html += `<ul class="options"><div class="matching-hint">✅ Могуће је више тачних одговора</div>`;
+                q.options.forEach((opt, optIdx) => {
+                    const isChecked = saved && saved.includes(optIdx);
+                    html += `
+                        <li onclick="handleMultipleClick(${q.id}, ${optIdx})">
+                            <input type="checkbox" name="q${q.id}" value="${optIdx}" id="opt_${q.id}_${optIdx}"
+                                ${isChecked ? 'checked' : ''}
+                                onchange="saveMultipleAnswer(${q.id}, ${optIdx})" ${testSubmitted ? 'disabled' : ''}>
+                            <label for="opt_${q.id}_${optIdx}">${String.fromCharCode(65+optIdx)}. ${opt}</label>
+                        </li>
+                    `;
+                });
+                html += `</ul>`;
+            }
+            
+            html += `
+                    <div class="answer-status">
+                        <span class="status-icon">${isAnswered ? '✅' : '⭕'}</span>
+                        <span>${isAnswered ? 'Одговор забележен' : 'Није одговорено'}</span>
+                    </div>
+            `;
+            
+            if (testSubmitted) {
+                let userAnswer = userAnswers[q.id] || [];
+                let parsedAnswer = userAnswer;
+                
+                if (q.type === 'matching_old' || q.type === 'matching_new') {
+                    const length = (q.type === 'matching_old') ? q.leftItems.length : q.rightItems.length;
+                    const parsed = [];
+                    for (let i = 0; i < length; i++) {
+                        const val = parseInt(userAnswer[i]);
+                        parsed.push(isNaN(val) ? -1 : val);
+                    }
+                    parsedAnswer = parsed;
+                }
+                
+                const score = calculatePoints(q, parsedAnswer);
+                const userAnswerText = getUserAnswerText(q, userAnswer);
+                const correctAnswerText = getCorrectAnswerText(q);
+                const isCorrect = Math.abs(score - q.points) < 0.01;
+                
+                html += renderFeedback(q, idx, score, userAnswerText, correctAnswerText, isCorrect);
+            }
+            
+            html += `</div>`;
+        });
+        
+        if (!testSubmitted) {
+            html += `
+                <div class="action-buttons">
+                    <button class="reset-btn" onclick="resetTest()">🔄 Ресетуј</button>
+                    <button class="submit-btn" onclick="submitTest()">📊 Заврши</button>
+                </div>
+            `;
+        } else {
+            let totalScore = 0;
+            let maxPoints = 0;
+            for (let q of selectedQuestions) {
+                maxPoints += q.points;
+                let userAnswer = userAnswers[q.id] || [];
+                let parsedAnswer = userAnswer;
+                if (q.type === 'matching_old' || q.type === 'matching_new') {
+                    const length = (q.type === 'matching_old') ? q.leftItems.length : q.rightItems.length;
+                    const parsed = [];
+                    for (let i = 0; i < length; i++) {
+                        const val = parseInt(userAnswer[i]);
+                        parsed.push(isNaN(val) ? -1 : val);
+                    }
+                    parsedAnswer = parsed;
+                }
+                totalScore += calculatePoints(q, parsedAnswer);
+            }
+            const percentage = (totalScore / maxPoints) * 100;
+            let grade = 1;
+            if (percentage >= 85) grade = 5;
+            else if (percentage >= 75) grade = 4;
+            else if (percentage >= 60) grade = 3;
+            else if (percentage >= 50) grade = 2;
+            
+            let gradeText = '';
+            if (grade === 5) gradeText = 'одличан (5)';
+            else if (grade === 4) gradeText = 'врло добар (4)';
+            else if (grade === 3) gradeText = 'добар (3)';
+            else if (grade === 2) gradeText = 'довољан (2)';
+            else gradeText = 'недовољан (1)';
+            
+            html += `
+                <div class="final-score">
+                    🎓 КОНАЧАН РЕЗУЛТАТ 🎓<br>
+                    <span>${totalScore.toFixed(1)} / ${maxPoints}</span><br>
+                    ${percentage.toFixed(1)}% | Оцена: ${gradeText}<br>
+                    Време: ${formatTime(600 - timeSeconds)}
+                </div>
+                <div class="action-buttons">
+                    <button class="reset-btn" onclick="fullReset()">🔄 Нови тест</button>
+                </div>
+            `;
+        }
+        
+        html += `<footer>Техничка документација – Заокружите број испред траженог одговора</footer>`;
+        container.innerHTML = html;
+        updateProgress();
+    }
+
+    function updateProgress() {
+        if (testSubmitted) return;
+        
+        let answered = 0;
+        for (let q of selectedQuestions) {
+            const answer = userAnswers[q.id];
+            if (q.type === 'matching_old') {
+                if (answer && answer.length === q.leftItems.length) {
+                    const allFilled = answer.every(v => v !== undefined && v !== null && v !== '');
+                    if (allFilled) answered++;
+                }
+            } else if (q.type === 'matching_new') {
+                if (answer && answer.length === q.rightItems.length) {
+                    const allFilled = answer.every(v => v !== undefined && v !== null && v !== '');
+                    if (allFilled) answered++;
+                }
+            } else if (q.type === 'fill') {
+                const blanksCount = (q.text.match(/______/g) || []).length;
+                if (answer && answer.length === blanksCount) {
+                    const allFilled = answer.every(v => v !== undefined && v !== null && v !== '');
+                    if (allFilled) answered++;
+                }
+            } else {
+                if (answer && answer.length > 0) answered++;
+            }
+        }
+        const total = selectedQuestions.length;
+        const percent = (answered / total) * 100;
+        
+        const progressFill = document.getElementById('progressFill');
+        if (progressFill) progressFill.style.width = percent + '%';
+        
+        const answeredSpan = document.getElementById('answeredCount');
+        if (answeredSpan) answeredSpan.innerHTML = `<strong>✅ Одговорено:</strong> ${answered} / ${total}`;
+    }
+
+    function resetTest() {
+        stopTimer();
+        userAnswers = {};
+        selectedQuestions = getRandomQuestions(15);
+        timeSeconds = 540;
+        testActive = true;
+        testSubmitted = false;
+        updateTimerDisplay();
+        renderTest();
+        startTimer();
+    }
+
+    function fullReset() {
+        stopTimer();
+        userAnswers = {};
+        selectedQuestions = getRandomQuestions(17);
+        timeSeconds = 540;
+        testActive = true;
+        testSubmitted = false;
+        updateTimerDisplay();
+        renderTest();
+        startTimer();
+    }
+
+    function submitTest() {
+        testSubmitted = true;
+        testActive = false;
+        stopTimer();
+        renderTest();
+    }
+
+    window.saveAnswer = saveAnswer;
+    window.saveMultipleAnswer = saveMultipleAnswer;
+    window.saveMatchingAnswer = saveMatchingAnswer;
+    window.saveMatchingNewAnswer = saveMatchingNewAnswer;
+    window.saveFillAnswer = saveFillAnswer;
+    window.resetTest = resetTest;
+    window.submitTest = submitTest;
+    window.fullReset = fullReset;
+    window.handleLabelClick = handleLabelClick;
+    window.handleMultipleClick = handleMultipleClick;
+    
+    selectedQuestions = getRandomQuestions(15);
+    renderTest();
+    startTimer();
+</script>
+    <!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/69e369fda7ff261c327a9f9f/1jmg5c1pa';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+</body>
+</html>
